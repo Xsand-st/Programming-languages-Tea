@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вишневый Пуэр</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fffafb; 
+            color: #333;
+            line-height: 1.6;
+        }
+
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 228, 235, 0.98); 
+            padding: 20px 50px;
+            z-index: 1000;
+            
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(168, 28, 36, 0.1);
+        }
+
+        .logo {
+            color: #a81c24; 
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #5c2a31; 
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e91e63; 
+        }
+
+        
+        .page-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            margin-top: 80px; 
+        }
+
+        /* --- 2. ГЛАВНЫЙ ЭКРАН (HERO) --- */
+        .hero {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%);
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #4a1c24; 
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 600px;
+            font-weight: 400;
+        }
+
+       
+        .story-section {
+            padding: 80px 10%;
+            background-color: #fff;
+        }
+
+        .story-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 50px;
+            color: #a81c24; 
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        
+        .story-image-placeholder {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, #4a1c24, #a81c24);
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(168, 28, 36, 0.2);
+        }
+
+        .story-text p {
+            margin-bottom: 20px;
+            font-size: 17px;
+            color: #444;
+        }
+
+        
+        .blog-section {
+            padding: 80px 10%;
+            background-color: #fff0f3; 
+        }
+
+        .blog-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 50px;
+            color: #a81c24;
+        }
+
+        .blog-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(168, 28, 36, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(168, 28, 36, 0.15);
+        }
+
+        
+        .card-header {
+            height: 180px;
+            background: linear-gradient(to bottom right, #fbc2eb, #a6c1ee);
+        }
+        
+        .card:nth-child(2) .card-header { background: linear-gradient(to bottom right, #ffecd2, #fcb69f); }
+        .card:nth-child(3) .card-header { background: linear-gradient(to bottom right, #e0c3fc, #8ec5fc); }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-family: 'Playfair Display', serif;
+            color: #a81c24;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        
+        .footer {
+            background-color: #4a1c24; 
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .footer h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 15px;
+            font-size: 30px;
+        }
+
+        
+        .contact-btn {
+            padding: 15px 50px;
+            background-color: #e91e63; 
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .contact-btn:hover {
+            background-color: #c2185b;
+            transform: scale(1.05); 
+        }
+
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .story-image-placeholder {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <nav class="navbar">
+        <div class="logo">The secrets of Chinese tea</div>
+        <div class="nav-links">
+            <a href="#home">Главная</a>
+            <a href="#story">О чае</a>
+            <a href="#blog">Сорта</a>
+            <a href="#subscribe">Связаться</a>
+        </div>
+    </nav>
+
+    
+    <div class="page-container">
+        
+        
+        <header id="home" class="hero">
+            <h1>Магия Вишневого Пуэра</h1>
+            <p>Окунитесь в мир глубокого вкуса, где древние традиции встречаются с сочными вишневыми нотами!</p>
+        </header>
+
+        
+        <section id="story" class="story-section">
+            <h2 class="story-title">История и Вкус</h2>
+            <div class="story-grid">
+                
+                <div class="story-image-placeholder"></div>
+                
+                <div class="story-text">
+                    <p>Вишневый пуэр — это не просто чай, это настоящее произведение искусства. В его основе лежит классический темный пуэр из провинции Юньнань, который прошел многолетнюю ферментацию.</p>
+                    <p>Секрет кроется в добавлении натуральной вишни и лепестков роз. Это придает напитку бархатистую текстуру, легкую кислинку и невероятный, дурманящий вишневый аромат.</p>
+                    <p>При заваривании он раскрывается постепенно, даря тепло и бодрость на весь день.</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="blog" class="blog-section">
+            <h2 class="blog-title">Популярные сорта</h2>
+            
+            <div class="blog-cards">
+                
+                <div class="card">
+                    <div class="card-header"></div>
+                    <div class="card-content">
+                        <h3>Классический вишневый</h3>
+                        <p>Сбалансированный вкус с ярко выраженной вишневой ноткой и легкой терпкостью пуэра.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"></div>
+                    <div class="card-content">
+                        <h3>Вишня и розы</h3>
+                        <p>Изысканный микс, где вишня дополняется лепестками роз. Идеально для вечернего чаепития.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"></div>
+                    <div class="card-content">
+                        <h3>Молочный вишневый</h3>
+                        <p>Мягкий и сливочный вкус, в котором вишня звучит особенно нежно. Любимец новичков.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        
+        <footer id="subscribe" class="footer">
+            <h2>Остались вопросы?</h2>
+            <p style="margin-bottom: 30px; color: #f8bbd0;">Мы всегда рады помочь вам с выбором идеального чая.</p>
+            
+            
+            <button class="contact-btn" onclick="alert('Это демо-версия сайта! Когда нибудь он обязательно будет доделан! Однажды.')">
+                Написать нам
+            </button>
+            
+        </footer>
+
+    </div>
+
+</body>
+</html>
